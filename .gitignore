@@ -1,0 +1,5 @@
+node_modules/
+dist/
+_preview/
+.DS_Store
+.homepage-build-*/

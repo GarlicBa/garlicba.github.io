@@ -1,72 +1,54 @@
+# Zhijian Shu · 个人主页
 
-<h1 align="center">
-AcadHomepage
-</h1>
+首页的可编辑源文件是根目录的 [index.html](index.html)。简介、侧栏、导航和论文卡片都在这个文件中。图片和 PDF 放在 `collections/`，头像和站点图标放在 `images/`。论文布局和首页样式放在 [homepage.css](assets/css/homepage.css)。原 Jekyll 模板和历史构建保存在以下划线开头的目录中。
 
-<div align="center">
+## 本地更新
 
-[![](https://img.shields.io/github/stars/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/forks/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/issues/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io)
-[![](https://img.shields.io/github/license/RayeRen/acad-homepage.github.io)](https://github.com/RayeRen/acad-homepage.github.io/blob/main/LICENSE)  | [中文文档](./docs/README-zh.md) 
-</div>
+双击 `index.html` 可直接查看。需要边改边看时，使用 Node.js 22 或更高版本，在项目根目录运行：
 
-<p align="center">A Modern and Responsive Academic Personal Homepage</p>
+```sh
+npm ci
+npm run dev
+```
 
-<p align="center">
-    <br>
-    <img src="docs/screenshot.png" width="100%"/>
-    <br>
-</p>
+首次安装后，每次启动只需 `npm run dev`。浏览器会打开本地首页，默认端口为 4000。保存 HTML、CSS 或替换论文图片后会自动更新。原入口 `bash run_server.sh` 也会启动同一服务。
 
-Some examples:
-- [Demo Page](https://rayeren.github.io/acad-homepage.github.io/)
-- [Personal Homepage of the author](https://rayeren.github.io/)
+## 构建
 
-## Key Features
-- **Automatically update google scholar citations**: using the google scholar crawler and github action, this REPO can update the author citations and publication citations automatically.
-- **Support Google analytics**: you can trace the traffics of your homepage by easy configuration.
-- **Responsive**: this homepage automatically adjust for different screen sizes and viewports.
-- **Beautiful and Simple Design**: this homepage is beautiful and simple, which is very suitable for academic personal homepage.
-- **SEO**: search Engine Optimization (SEO) helps search engines find the information you publish on your homepage easily, then rank it against similar websites.
+```sh
+npm run build
+```
 
-## Quick Start
+此命令只使用 Node.js 标准库，可以离线运行，也无需先运行 `npm ci`。产物在 `dist/`，可直接打开 `dist/index.html`，或在已安装开发依赖的目录运行 `npm run preview`。每次构建都会重新生成部署目录。原有的 `/about/` 和 `/about.html` 链接会跳转到首页。
 
-1. Fork this REPO and rename to `USERNAME.github.io`, where `USERNAME` is your github USERNAME.
-1. Configure the google scholar citation crawler:
-    1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
-    1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
-    1. Click the `Action` of the REPO website and enable the workflows by clicking *"I understand my workflows, go ahead and enable them"*. This github action will generate google scholar citation stats data `gs_data.json` in `google-scholar-stats` branch of your REPO. When you update your main branch, this action will be triggered. This action will also be trigger 08:00 UTC everyday.
-1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
-1. Modify the configuration of your homepage `_config.yml`:
-    1. `title`: the title of your homepage
-    1. `description`: the description of your homepage
-    1. `repository`: USER_NAME/REPO_NAME  
-    1. `google_analytics_id` (optional): google analytics ID
-    1. SEO Related keys (optional): get these keys from search engine consoles (e.g. Google, Bing and Baidu) and paste here.
-    1. `author`: the author information of this homepage, including some other websites, emails, city and univeristy.
-    1. More configuration details are described in the comments.
-1. Add your homepage content in `_pages/about.md`.
-    1. You can use html+markdown syntax just same as jekyll.
-    1. You can use a `<span>` tag with class `show_paper_citations` and attribute `data` to display the citations of your paper. Set the data to the google scholar paper ID. For
-        ```html
-        <span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span>
-        ``` 
-        > Q: How to get the google scholar paper ID?   
-        > A: Enter your google scholar homepage and click the paper name. Then you can see the paper ID from `citation_for_view=XXXX`, where `XXXX` is the required paper ID.
-1. Your page will be published at `https://USERNAME.github.io`.
+## GitHub Pages
 
-## Debug Locally
+仓库使用 `projectpage` 分支。在 GitHub 的 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。完整工作流见 [pages.yml](.github/workflows/pages.yml)。每次推送到该分支，Actions 都会构建并发布 `dist/`。
 
-1. Clone your REPO to local using `git clone`.
-1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
-1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+在已经跟踪 `origin/projectpage` 的工作副本中，日常修改正文和配图后运行：
 
-# Acknowledges
+```sh
+git add index.html collections/
+git commit -m "Update homepage publications"
+git push
+```
 
-- AcadHomepage incorporates Font Awesome, which is distributed under the terms of the SIL OFL 1.1 and MIT License.
-- AcadHomepage is influenced by the github repo [mmistakes/minimal-mistakes](https://github.com/mmistakes/minimal-mistakes), which is distributed under the MIT License.
-- AcadHomepage is influenced by the github repo [academicpages/academicpages.github.io](https://github.com/academicpages/academicpages.github.io), which is distributed under the MIT License.
+修改其他文件时，将对应路径一并加入提交。部署状态在仓库 **Actions → Deploy homepage** 查看。[线上主页](https://garlicba.github.io/)
+
+### 首次从本地 ZIP 副本迁移
+
+当前目录如果没有 `.git`，在该目录运行以下命令。它会在旁边克隆带有原提交历史的工作副本，并把本次重构涉及的文件复制进去。随后在新目录开发。
+
+```sh
+npm run connect
+cd ../garlicba-homepage
+npm run build
+git add --all
+git diff --cached --stat
+git commit -m "Build and deploy the static homepage"
+git push
+```
+
+## 致谢
+
+页面沿用 AcadHomepage 的主题和 Font Awesome 图标。[AcadHomepage](https://github.com/RayeRen/acad-homepage.github.io) · [许可](LICENSE)

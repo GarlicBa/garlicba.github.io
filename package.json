@@ -1,0 +1,13 @@
+{
+  "name": "garlicba-homepage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4000 --open",
+    "build": "node scripts/build.mjs",
+    "connect": "sh scripts/connect.sh",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --open"
+  },
+  "devDependencies": { "vite": "6.4.1" }
+}
