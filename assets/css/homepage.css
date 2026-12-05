@@ -109,6 +109,11 @@ body {
   border-radius: 4px;
 }
 
+#eponax .paper-box-image {
+  display: grid;
+  gap: .65rem;
+}
+
 .paper-box-text {
   min-width: 0;
 }
