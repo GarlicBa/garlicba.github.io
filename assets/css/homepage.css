@@ -113,16 +113,8 @@ body {
   min-width: 0;
 }
 
-.paper-details {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
 .page__content .paper-note {
-  max-width: 74ch;
-  margin: 0;
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid #87ada5;
+  margin: .75rem 0 0;
   color: var(--body);
   font-size: 1rem;
   line-height: 1.65;
@@ -223,10 +215,6 @@ body {
 }
 
 @media (max-width: 47.999em) {
-  #eponax .paper-box-image {
-    grid-row: 3;
-  }
-
   .paper-box-image {
     grid-row: 2;
     max-width: 30rem;
