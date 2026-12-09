@@ -215,6 +215,57 @@ body {
   scroll-margin-top: 4.75rem;
 }
 
+.internship {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: baseline;
+  column-gap: 1.25rem;
+  padding-block: .75rem 1rem;
+}
+
+.internship-logo {
+  align-self: center;
+  justify-self: center;
+  width: 3.75rem;
+  height: auto;
+}
+
+.internship-details h3 {
+  margin: 0 0 .25rem;
+  font-size: 1.12rem;
+}
+
+.internship-dates {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.page__content .internship p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.internship-dates {
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 47.999em) {
+  .internship {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: .35rem .85rem;
+  }
+
+  .internship-logo {
+    align-self: start;
+    width: 100%;
+  }
+
+  .internship-dates {
+    grid-column: 2;
+  }
+}
+
 .visitor-footer {
   margin-top: 2rem;
   padding: 1rem;
