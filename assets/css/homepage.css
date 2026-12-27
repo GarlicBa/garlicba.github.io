@@ -163,7 +163,8 @@ body {
   letter-spacing: .025em;
 }
 
-.paper-contribution {
+.paper-contribution,
+.paper-presentation {
   color: #b42318;
   font-weight: 700;
 }
@@ -267,6 +268,9 @@ body {
 }
 
 .visitor-footer {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
   margin-top: 2rem;
   padding: 1rem;
   border-top: 1px solid var(--rule);
