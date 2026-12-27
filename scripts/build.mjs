@@ -1,4 +1,5 @@
-import { cpSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,6 +20,11 @@ try {
     });
   }
   cpSync(join(root, '.nojekyll'), join(staging, '.nojekyll'));
+  const stylesheet = 'assets/css/homepage.css';
+  const version = createHash('sha256').update(readFileSync(join(staging, stylesheet))).digest('hex').slice(0, 12);
+  const homepage = join(staging, 'index.html');
+  const html = readFileSync(homepage, 'utf8');
+  writeFileSync(homepage, html.replace(`href="${stylesheet}"`, `href="${stylesheet}?v=${version}"`));
   rmSync(output, { recursive: true, force: true });
   renameSync(staging, output);
   console.log('Built dist/index.html');
